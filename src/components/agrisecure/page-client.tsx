@@ -225,7 +225,7 @@ export default function PageClient() {
 
     setIsLoading(true);
     addLog("INFO", "Encrypting dataset...");
-    const startTime = performance.now();
+    const startTime = Date.now();
     await sleep(1500);
 
     // Simulate encryption (Base64 encoding)
@@ -243,7 +243,7 @@ export default function PageClient() {
     };
     
     setEncryptedObject(newEncryptedObject);
-    const endTime = performance.now();
+    const endTime = Date.now();
     setPerformance(p => ({...p, encryptionTime: endTime - startTime}));
     setIsLoading(false);
     setCurrentView("encrypted");
@@ -260,11 +260,11 @@ export default function PageClient() {
     
     setIsLoading(true);
     addLog("INFO", "Attempting to decrypt dataset...");
-    const startTime = performance.now();
+    const startTime = Date.now();
     await sleep(1500);
 
     if (decryptionInputKey !== generatedKey) {
-        const endTime = performance.now();
+        const endTime = Date.now();
         setPerformance(p => ({...p, decryptionTime: endTime - startTime}));
         addLog("FAILURE", "Decryption failed: Invalid key provided. Access denied.");
         toast({ variant: "destructive", title: "Access Denied / Invalid Key", description: "The provided key is incorrect. This attempt has been logged." });
@@ -277,7 +277,7 @@ export default function PageClient() {
     const data = JSON.parse(decryptedString) as string[][];
 
     setDecryptedData(data);
-    const endTime = performance.now();
+    const endTime = Date.now();
     setPerformance(p => ({...p, decryptionTime: endTime - startTime}));
     setIsLoading(false);
     setCurrentView("decrypted");
